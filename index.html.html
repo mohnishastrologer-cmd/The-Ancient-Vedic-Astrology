@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#C9922A;--gold-light:#F0C060;--gold-pale:#FDF4E3;--gold-dark:#8B6014;
+--deep-navy:#0A0E1A;--navy:#0D1525;--navy-mid:#152035;--navy-card:#1A2840;
+--white:#FFFFFF;--cream:#FDF8F0;--text-body:#2C1A00;
+--purple:#6B35A8;--teal:#1A8A7A;--coral:#C84B1A;
+}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text-body);min-height:100vh}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,#0A0E1A 0%,#152035 50%,#0A0E1A 100%);padding:2rem 1.5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.site-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,146,42,0.18) 0%,transparent 70%);pointer-events:none}
+.logo-area{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:0.75rem}
+.logo-icon{width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(201,146,42,0.1)}
+.brand-name{font-family:'Cinzel',serif;color:var(--gold-light);font-size:clamp(1.1rem,3vw,1.6rem);font-weight:700;letter-spacing:0.05em}
+.brand-tag{color:rgba(240,192,96,0.7);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;margin-top:2px}
+.guide-title{font-family:'Cinzel',serif;color:var(--white);font-size:clamp(1.3rem,4vw,2rem);font-weight:700;line-height:1.2;margin-bottom:0.4rem}
+.guide-subtitle{color:rgba(240,192,96,0.85);font-family:'EB Garamond',serif;font-size:clamp(0.9rem,2.5vw,1.1rem);font-style:italic}
+.header-divider{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0.75rem auto}
+.contact-bar{margin-top:1rem;padding-top:0.75rem;border-top:1px solid rgba(201,146,42,0.3);display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;font-size:0.78rem;color:rgba(240,192,96,0.8)}
+.contact-bar a{color:rgba(240,192,96,0.9);text-decoration:none}
+
+/* NAV TABS */
+.nav-container{background:var(--deep-navy);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.nav-tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:0.75rem 1.1rem;font-size:0.75rem;font-weight:600;letter-spacing:0.05em;color:rgba(201,146,42,0.6);cursor:pointer;white-space:nowrap;border:none;background:none;border-bottom:3px solid transparent;transition:all 0.2s;text-transform:uppercase;font-family:'Inter',sans-serif}
+.nav-tab:hover{color:var(--gold-light);background:rgba(201,146,42,0.08)}
+.nav-tab.active{color:var(--gold-light);border-bottom-color:var(--gold);background:rgba(201,146,42,0.1)}
+
+/* SECTIONS */
+.section{display:none;padding:1.5rem}
+.section.active{display:block}
+
+/* PLANET SECTION */
+.planet-selector{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;justify-content:center}
+.planet-btn{padding:0.5rem 1rem;border:1.5px solid var(--gold);border-radius:24px;background:none;color:var(--gold-dark);cursor:pointer;font-size:0.8rem;font-weight:600;font-family:'Inter',sans-serif;transition:all 0.2s;display:flex;align-items:center;gap:0.4rem}
+.planet-btn:hover,.planet-btn.active{background:var(--gold);color:var(--white)}
+
+/* HOUSE GRID */
+.house-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.house-card{background:var(--white);border-radius:12px;border:1px solid rgba(201,146,42,0.25);overflow:hidden;transition:box-shadow 0.2s}
+.house-card:hover{box-shadow:0 4px 20px rgba(201,146,42,0.15)}
+.house-header{background:linear-gradient(135deg,#0D1525,#1A2840);color:var(--gold-light);padding:0.75rem 1rem;display:flex;align-items:center;gap:0.6rem}
+.house-num{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:0.75rem;font-weight:700;color:var(--gold-light);flex-shrink:0}
+.house-name{font-family:'Cinzel',serif;font-size:0.85rem;font-weight:600;color:var(--gold-light)}
+.house-domain{font-size:0.7rem;color:rgba(240,192,96,0.65);margin-top:2px}
+.house-body{padding:0.85rem 1rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.6rem}
+.tag{padding:2px 8px;border-radius:10px;font-size:0.68rem;font-weight:600;letter-spacing:0.03em}
+.tag-result{background:#EBF5EE;color:#1A6B35}
+.tag-adv{background:#E8F0FD;color:#1A3A8B}
+.tag-dis{background:#FDF0EC;color:#8B2E1A}
+.tag-rem{background:#F9F3E8;color:#7B5200}
+.detail-block{margin-bottom:0.5rem}
+.detail-label{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold-dark);margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.detail-text{font-size:0.78rem;line-height:1.55;color:#3C2A0A}
+.expand-btn{width:100%;background:rgba(201,146,42,0.08);border:none;border-top:1px solid rgba(201,146,42,0.15);padding:0.45rem;color:var(--gold-dark);font-size:0.72rem;cursor:pointer;font-weight:600;font-family:'Inter',sans-serif;transition:background 0.2s}
+.expand-btn:hover{background:rgba(201,146,42,0.15)}
+.extra-detail{display:none;padding:0.75rem 1rem;border-top:1px solid rgba(201,146,42,0.12);background:#FFFCF5}
+.extra-detail.open{display:block}
+
+/* NAKSHATRA SECTION */
+.nakshatra-intro{background:linear-gradient(135deg,#0D1525,#1A2840);color:var(--cream);border-radius:12px;padding:1.25rem;margin-bottom:1.5rem;text-align:center}
+.nak-title{font-family:'Cinzel',serif;color:var(--gold-light);font-size:1.1rem;margin-bottom:0.4rem}
+.nak-subtitle{font-size:0.82rem;color:rgba(240,192,96,0.8);font-style:italic;font-family:'EB Garamond',serif}
+.nak-filter{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;justify-content:center}
+.nak-filter-btn{padding:0.35rem 0.75rem;border:1px solid;border-radius:20px;font-size:0.72rem;font-weight:600;cursor:pointer;background:none;font-family:'Inter',sans-serif;transition:all 0.2s}
+.nak-filter-btn.sun{border-color:#C84B1A;color:#C84B1A}.nak-filter-btn.sun.active,.nak-filter-btn.sun:hover{background:#C84B1A;color:#fff}
+.nak-filter-btn.moon{border-color:#6B35A8;color:#6B35A8}.nak-filter-btn.moon.active,.nak-filter-btn.moon:hover{background:#6B35A8;color:#fff}
+.nak-filter-btn.mars{border-color:#A81A1A;color:#A81A1A}.nak-filter-btn.mars.active,.nak-filter-btn.mars:hover{background:#A81A1A;color:#fff}
+.nak-filter-btn.rahu{border-color:#1A5C8A;color:#1A5C8A}.nak-filter-btn.rahu.active,.nak-filter-btn.rahu:hover{background:#1A5C8A;color:#fff}
+.nak-filter-btn.jupiter{border-color:#C9922A;color:#7B5200}.nak-filter-btn.jupiter.active,.nak-filter-btn.jupiter:hover{background:#C9922A;color:#fff}
+.nak-filter-btn.saturn{border-color:#555;color:#333}.nak-filter-btn.saturn.active,.nak-filter-btn.saturn:hover{background:#555;color:#fff}
+.nak-filter-btn.mercury{border-color:#1A8A7A;color:#0D5C50}.nak-filter-btn.mercury.active,.nak-filter-btn.mercury:hover{background:#1A8A7A;color:#fff}
+.nak-filter-btn.ketu{border-color:#7B5200;color:#5C3A00}.nak-filter-btn.ketu.active,.nak-filter-btn.ketu:hover{background:#7B5200;color:#fff}
+.nak-filter-btn.venus{border-color:#C84B85;color:#8B1A50}.nak-filter-btn.venus.active,.nak-filter-btn.venus:hover{background:#C84B85;color:#fff}
+.nak-filter-btn.all-nak{border-color:#C9922A;color:#7B5200}.nak-filter-btn.all-nak.active,.nak-filter-btn.all-nak:hover{background:var(--gold);color:#fff}
+.nak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.nak-card{background:var(--white);border-radius:12px;border:1px solid rgba(201,146,42,0.2);overflow:hidden}
+.nak-head{padding:0.75rem 1rem;display:flex;align-items:center;gap:0.75rem}
+.nak-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;font-family:'Cinzel',serif}
+.nak-lord-badge{padding:2px 8px;border-radius:10px;font-size:0.65rem;font-weight:700;margin-left:auto;white-space:nowrap}
+.nak-name{font-family:'Cinzel',serif;font-size:0.9rem;font-weight:600;color:#0D1525}
+.nak-range{font-size:0.68rem;color:#666;margin-top:1px}
+.nak-body{padding:0.7rem 1rem 1rem}
+.nak-traits{display:flex;flex-wrap:wrap;gap:0.25rem;margin-bottom:0.6rem}
+.trait-tag{padding:2px 7px;background:rgba(201,146,42,0.1);color:var(--gold-dark);border-radius:8px;font-size:0.65rem;font-weight:600}
+.nak-desc{font-size:0.77rem;line-height:1.55;color:#3C2A0A;margin-bottom:0.5rem}
+.nak-remedy{font-size:0.72rem;color:#555;font-style:italic;padding:0.4rem 0.6rem;background:#F9F5EC;border-radius:6px;border-left:3px solid var(--gold)}
+
+/* INTRO SECTION */
+.intro-hero{background:linear-gradient(135deg,#0A0E1A 0%,#152035 60%,#0A0E1A 100%);border-radius:16px;padding:2rem 1.5rem;text-align:center;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.intro-hero::before{content:'☀️🪐✨🌙⭐';position:absolute;top:10px;left:10px;font-size:1.5rem;opacity:0.15;letter-spacing:8px;pointer-events:none}
+.intro-hero-title{font-family:'Cinzel',serif;color:var(--gold-light);font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:0.5rem;line-height:1.3}
+.intro-hero-sub{color:rgba(240,192,96,0.8);font-family:'EB Garamond',serif;font-size:1rem;font-style:italic}
+.intro-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.intro-card{background:var(--white);border-radius:12px;border:1px solid rgba(201,146,42,0.25);padding:1rem 1.1rem;text-align:center}
+.intro-card-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.intro-card-title{font-family:'Cinzel',serif;font-size:0.85rem;font-weight:600;color:#0D1525;margin-bottom:0.3rem}
+.intro-card-text{font-size:0.78rem;color:#555;line-height:1.5}
+.concept-block{background:var(--white);border-radius:12px;border:1px solid rgba(201,146,42,0.2);padding:1.25rem;margin-bottom:1rem}
+.concept-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold-dark);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.5rem}
+.concept-text{font-size:0.82rem;line-height:1.65;color:#3C2A0A}
+.concept-text p{margin-bottom:0.5rem}
+.concept-text p:last-child{margin-bottom:0}
+.house-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.5rem;margin-top:0.75rem}
+.house-mini{background:rgba(201,146,42,0.07);border:1px solid rgba(201,146,42,0.2);border-radius:8px;padding:0.5rem 0.6rem;font-size:0.72rem}
+.house-mini strong{font-family:'Cinzel',serif;color:var(--gold-dark);display:block;font-size:0.75rem;margin-bottom:2px}
+.planet-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.5rem;margin-top:0.75rem}
+.planet-mini{border-radius:8px;padding:0.5rem 0.6rem;font-size:0.72rem;color:#fff}
+.planet-mini strong{display:block;font-size:0.78rem;margin-bottom:2px;font-family:'Cinzel',serif}
+
+/* REMEDIES SECTION */
+.remedy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.remedy-card{background:var(--white);border-radius:12px;border:1px solid rgba(201,146,42,0.25);overflow:hidden}
+.remedy-head{padding:0.75rem 1rem;color:var(--white)}
+.remedy-head h3{font-family:'Cinzel',serif;font-size:0.9rem;font-weight:600}
+.remedy-body{padding:0.85rem 1rem}
+.remedy-item{display:flex;gap:0.5rem;margin-bottom:0.5rem;font-size:0.78rem;line-height:1.5;align-items:flex-start;color:#3C2A0A}
+.remedy-item::before{content:'◆';color:var(--gold);font-size:0.55rem;margin-top:4px;flex-shrink:0}
+
+/* CONTACT CTA */
+.cta-section{background:linear-gradient(135deg,#0D1525,#1A2840);border-radius:16px;padding:1.75rem;text-align:center;margin-top:2rem}
+.cta-title{font-family:'Cinzel',serif;color:var(--gold-light);font-size:1.2rem;margin-bottom:0.5rem}
+.cta-sub{color:rgba(240,192,96,0.8);font-size:0.85rem;margin-bottom:1.25rem;font-family:'EB Garamond',serif;font-style:italic}
+.cta-btn{display:inline-block;background:linear-gradient(135deg,#C9922A,#F0C060);color:#0A0E1A;padding:0.7rem 1.75rem;border-radius:30px;font-weight:700;font-size:0.88rem;text-decoration:none;font-family:'Cinzel',serif;letter-spacing:0.05em;transition:transform 0.2s;cursor:pointer;border:none}
+.cta-btn:hover{transform:scale(1.03)}
+.cta-contacts{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1rem;font-size:0.8rem;color:rgba(240,192,96,0.7)}
+.cta-contacts a{color:rgba(240,192,96,0.9);text-decoration:none}
+
+.section-heading{font-family:'Cinzel',serif;font-size:1.2rem;color:#0D1525;margin-bottom:0.3rem;padding-bottom:0.5rem;border-bottom:2px solid rgba(201,146,42,0.3)}
+.section-subheading{font-size:0.82rem;color:#666;margin-bottom:1.25rem;font-style:italic;font-family:'EB Garamond',serif}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-area">
+    <div class="logo-icon">🪐</div>
+    <div>
+      <div class="brand-name">The Ancient Vedic Astrology</div>
+      <div class="brand-tag">Timeless Wisdom • Modern Clarity</div>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+  <div class="guide-title">The Complete Jyotish Reference Guide</div>
+  <div class="guide-subtitle">9 Planets · 12 Houses · 27 Nakshatras · Full Remedies</div>
+  <div class="contact-bar">
+    <span>👤 Mohnish Singh, Founder & Astrologer</span>
+    <span>📞 <a href="tel:+919903987495">+91 99039 87495</a></span>
+    <span>✉️ <a href="mailto:support@theancientvedicastrology.com">support@theancientvedicastrology.com</a></span>
+    <span>🌐 <a href="https://www.theancientvedicastrology.com" target="_blank">theancientvedicastrology.com</a></span>
+  </div>
+</header>
+
+<nav class="nav-container">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('intro',this)">📚 Introduction</button>
+    <button class="nav-tab" onclick="showSection('planets',this)">🪐 Planets in Houses</button>
+    <button class="nav-tab" onclick="showSection('nakshatras',this)">⭐ 27 Nakshatras</button>
+    <button class="nav-tab" onclick="showSection('remedies',this)">🙏 Universal Remedies</button>
+    <button class="nav-tab" onclick="showSection('consult',this)">📅 Book Reading</button>
+  </div>
+</nav>
+
+<!-- LEAD-IN BANNER -->
+<div style="background:linear-gradient(90deg,#FDF4E3,#FFF8EA,#FDF4E3);border-bottom:1px solid rgba(201,146,42,0.35);padding:0.6rem 1rem;text-align:center;font-size:0.8rem;color:#7B5200;font-family:'Inter',sans-serif;line-height:1.5">
+  ✨ This free guide covers <strong>universal principles</strong> — for remedies specific to <strong>YOUR birth chart</strong>, <a href="https://www.theancientvedicastrology.com/book-online" target="_blank" style="color:#8B6014;font-weight:700;text-decoration:underline">book a personal reading →</a>
+</div>
+
+<!-- INTRO SECTION -->
+<section id="intro" class="section active">
+  <div class="intro-hero">
+    <div class="intro-hero-title">Welcome to Vedic Astrology (Jyotish)</div>
+    <div class="intro-hero-sub">"The Science of Light — Understanding Life Through the Stars"</div>
+  </div>
+
+  <div class="intro-cards">
+    <div class="intro-card">
+      <div class="intro-card-icon">🌟</div>
+      <div class="intro-card-title">What is Jyotish?</div>
+      <div class="intro-card-text">Jyotish means "Science of Light." It is a 5,000-year-old system from ancient India that maps the positions of planets at the time of your birth to reveal your destiny, personality, and life path.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">🗺️</div>
+      <div class="intro-card-title">Your Birth Chart</div>
+      <div class="intro-card-text">A birth chart (kundali) is like a map of the sky when you were born. It shows which planet was in which house and zodiac sign — giving a unique blueprint of your soul's journey.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">⚖️</div>
+      <div class="intro-card-title">Why It Matters</div>
+      <div class="intro-card-text">Vedic astrology helps you understand your strengths, challenges, career timing, love life, health patterns, and spiritual purpose. It empowers you to make better choices.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">💫</div>
+      <div class="intro-card-title">Remedies Work</div>
+      <div class="intro-card-text">Unlike Western astrology, Vedic astrology provides powerful remedies — gemstones, mantras, fasting, charity — to balance planetary energies and improve your life outcomes.</div>
+    </div>
+  </div>
+
+  <div class="concept-block">
+    <div class="concept-title">🏠 The 12 Houses — Life's 12 Arenas</div>
+    <div class="concept-text"><p>Imagine your life divided into 12 departments. Each house governs a specific area of life. The planets that sit in these houses influence those areas strongly.</p></div>
+    <div class="house-overview-grid">
+      <div class="house-mini"><strong>1st — Lagna</strong>Self, personality, body, appearance</div>
+      <div class="house-mini"><strong>2nd — Dhana</strong>Wealth, family, speech, food</div>
+      <div class="house-mini"><strong>3rd — Sahaja</strong>Siblings, courage, communication</div>
+      <div class="house-mini"><strong>4th — Sukha</strong>Home, mother, comfort, property</div>
+      <div class="house-mini"><strong>5th — Putra</strong>Children, intelligence, creativity</div>
+      <div class="house-mini"><strong>6th — Ripu</strong>Enemies, health, debts, daily work</div>
+      <div class="house-mini"><strong>7th — Kalatra</strong>Marriage, partnerships, business</div>
+      <div class="house-mini"><strong>8th — Mrityu</strong>Transformation, occult, longevity</div>
+      <div class="house-mini"><strong>9th — Dharma</strong>Luck, father, religion, wisdom</div>
+      <div class="house-mini"><strong>10th — Karma</strong>Career, status, reputation</div>
+      <div class="house-mini"><strong>11th — Labha</strong>Gains, income, friends, desires</div>
+      <div class="house-mini"><strong>12th — Vyaya</strong>Losses, spirituality, foreign lands</div>
+    </div>
+  </div>
+
+  <div class="concept-block">
+    <div class="concept-title">🪐 The 9 Planets (Navagrahas) — The Cosmic Influencers</div>
+    <div class="concept-text"><p>In Vedic astrology, we use 9 celestial bodies called Navagrahas. Each planet has its own energy, personality, and area of life it rules.</p></div>
+    <div class="planet-overview-grid">
+      <div class="planet-mini" style="background:#C84B1A"><strong>☀️ Sun (Surya)</strong>Soul, father, authority, ego</div>
+      <div class="planet-mini" style="background:#6B35A8"><strong>🌙 Moon (Chandra)</strong>Mind, mother, emotions, water</div>
+      <div class="planet-mini" style="background:#A81A1A"><strong>♂ Mars (Mangal)</strong>Energy, courage, brothers, land</div>
+      <div class="planet-mini" style="background:#1A8A7A"><strong>☿ Mercury (Budha)</strong>Intelligence, speech, business</div>
+      <div class="planet-mini" style="background:#7B5200"><strong>♃ Jupiter (Guru)</strong>Wisdom, children, guru, wealth</div>
+      <div class="planet-mini" style="background:#C84B85"><strong>♀ Venus (Shukra)</strong>Love, beauty, luxury, arts</div>
+      <div class="planet-mini" style="background:#444"><strong>♄ Saturn (Shani)</strong>Karma, discipline, delays, masses</div>
+      <div class="planet-mini" style="background:#1A5C8A"><strong>☊ Rahu (North Node)</strong>Obsession, foreign, illusion</div>
+      <div class="planet-mini" style="background:#5C3A00"><strong>☋ Ketu (South Node)</strong>Spirituality, past life, liberation</div>
+    </div>
+  </div>
+
+  <div class="concept-block">
+    <div class="concept-title">✨ Nakshatras — The 27 Lunar Mansions</div>
+    <div class="concept-text">
+      <p>The Moon travels through 27 star clusters (Nakshatras) as it orbits Earth. The Nakshatra the Moon was in at your birth is deeply personal — more specific than your Sun sign. It shapes your deepest instincts, emotional nature, and hidden talents.</p>
+      <p>Each Nakshatra spans 13°20' of the zodiac and has a ruling planet, deity, symbol, and unique set of qualities. Understanding your Moon Nakshatra is like knowing your cosmic DNA.</p>
+    </div>
+  </div>
+
+  <div class="concept-block">
+    <div class="concept-title">📖 How to Use This Guide</div>
+    <div class="concept-text">
+      <p><strong>Step 1:</strong> Find your birth chart using any Vedic astrology software or website (ask us for help!).</p>
+      <p><strong>Step 2:</strong> Note which planets are in which houses.</p>
+      <p><strong>Step 3:</strong> Go to the "Planets in Houses" tab, select a planet, and read what it means in each house.</p>
+      <p><strong>Step 4:</strong> Find your Moon Nakshatra in the "27 Nakshatras" tab.</p>
+      <p><strong>Step 5:</strong> Apply the remedies suggested to balance challenging planetary energies.</p>
+      <p>💡 <em>For the most accurate and personalized reading, always consult a qualified Vedic astrologer like Mohnish Singh.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANETS IN HOUSES SECTION -->
+<section id="planets" class="section">
+  <h2 class="section-heading">🪐 Planets in All 12 Houses</h2>
+  <p class="section-subheading">Select any planet to see its effects, benefits, challenges and remedies in all 12 houses of the birth chart</p>
+
+  <div class="planet-selector" id="planetSelector"></div>
+  <div class="house-grid" id="houseGrid"></div>
+
+  <div class="cta-section">
+    <div class="cta-title">Want to Know Your Planet Placements?</div>
+    <div class="cta-sub">Get a personalised Vedic chart reading with Mohnish Singh</div>
+    <button class="cta-btn" onclick="showSection('consult',document.querySelector('[onclick*=consult]'))">📅 Book Your Reading</button>
+  </div>
+</section>
+
+<!-- NAKSHATRAS SECTION -->
+<section id="nakshatras" class="section">
+  <h2 class="section-heading">⭐ The 27 Nakshatras — Your Cosmic Fingerprint</h2>
+  <p class="section-subheading">Each Nakshatra is a lunar mansion with unique qualities, ruling deity, and life purpose. Find the one your Moon was in at birth.</p>
+
+  <div class="nakshatra-intro">
+    <div class="nak-title">Filter by Ruling Planet</div>
+    <div class="nak-subtitle">Each Nakshatra is ruled by one of the 9 planets — click to filter</div>
+  </div>
+
+  <div class="nak-filter" id="nakFilter"></div>
+  <div class="nak-grid" id="nakGrid"></div>
+
+  <div class="cta-section">
+    <div class="cta-title">Discover Your Moon Nakshatra Reading</div>
+    <div class="cta-sub">Unlock the hidden secrets of your birth Nakshatra with Mohnish Singh</div>
+    <button class="cta-btn" onclick="showSection('consult',document.querySelector('[onclick*=consult]'))">🌙 Book Nakshatra Analysis</button>
+  </div>
+</section>
+
+<!-- REMEDIES SECTION -->
+<section id="remedies" class="section">
+  <h2 class="section-heading">🙏 Universal Vedic Remedies</h2>
+  <p class="section-subheading">Powerful, time-tested Vedic remedies to balance each planet's energy and improve your life outcomes</p>
+
+  <div class="remedy-grid" id="remedyGrid"></div>
+
+  <div class="concept-block" style="margin-top:1.5rem">
+    <div class="concept-title">⚠️ Important Note on Remedies</div>
+    <div class="concept-text">
+      <p>Remedies should always be prescribed by a qualified Vedic astrologer after analysing your specific birth chart. Not all remedies suit everyone. The correct remedy depends on your Lagna, Mahadasha period, and overall chart strength. Self-prescribing gemstones can sometimes cause harm. Please consult before performing any major remedy.</p>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-title">Get Personalised Remedy Prescriptions</div>
+    <div class="cta-sub">Mohnish Singh will analyse your chart and prescribe the exact remedies you need</div>
+    <button class="cta-btn" onclick="showSection('consult',document.querySelector('[onclick*=consult]'))">🙏 Get My Remedies</button>
+  </div>
+</section>
+
+<!-- CONSULT SECTION -->
+<section id="consult" class="section">
+  <h2 class="section-heading">📅 Book a Personal Reading with Mohnish Singh</h2>
+  <p class="section-subheading">Founder & Senior Vedic Astrologer — The Ancient Vedic Astrology</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem">
+    <div class="intro-card">
+      <div class="intro-card-icon">🗺️</div>
+      <div class="intro-card-title">Birth Chart Reading</div>
+      <div class="intro-card-text">Complete analysis of all planets in houses, Lagna, Mahadasha periods, and life predictions for career, health, relationships and finances.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">💑</div>
+      <div class="intro-card-title">Marriage & Compatibility</div>
+      <div class="intro-card-text">Kundali Milan (compatibility matching), timing of marriage, spouse qualities, relationship challenges and remedies for harmony.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">💼</div>
+      <div class="intro-card-title">Career & Finance</div>
+      <div class="intro-card-text">Best career options, business timing, financial predictions, job changes, and wealth-building strategies based on your unique chart.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">⭐</div>
+      <div class="intro-card-title">Nakshatra Analysis</div>
+      <div class="intro-card-text">Deep-dive into your Moon Nakshatra, Pada, ruling deity, life purpose, hidden talents, and personalised mantras for your soul's growth.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">🔮</div>
+      <div class="intro-card-title">Prasna (Question)</div>
+      <div class="intro-card-text">Have an urgent question? Prasna astrology gives immediate answers based on the moment you ask — no birth time required.</div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-icon">🪐</div>
+      <div class="intro-card-title">Jupiter/Rahu Transit</div>
+      <div class="intro-card-text">How current planetary transits specifically affect you — personalised predictions for 2025-2026 and beyond.</div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-title">Book Your Personalised Vedic Astrology Consultation</div>
+    <div class="cta-sub">Serving clients worldwide with deep Jyotish wisdom and modern clarity</div>
+    <a class="cta-btn" href="https://www.theancientvedicastrology.com/book-online" target="_blank">📅 Book Your Reading Now</a>
+    <div class="cta-contacts">
+      <span>📞 <a href="tel:+919903987495">+91 99039 87495</a></span>
+      <span>✉️ <a href="mailto:support@theancientvedicastrology.com">support@theancientvedicastrology.com</a></span>
+      <span>🌐 <a href="https://www.theancientvedicastrology.com" target="_blank">www.theancientvedicastrology.com</a></span>
+    </div>
+  </div>
+</section>
+
+<script>
+const PLANETS = [
+  {id:'sun',name:'Sun ☀️',color:'#C84B1A',sanskrit:'Surya',rules:'Soul, father, authority, government, confidence, health'},
+  {id:'moon',name:'Moon 🌙',color:'#6B35A8',sanskrit:'Chandra',rules:'Mind, mother, emotions, public, water, comfort'},
+  {id:'mars',name:'Mars ♂',color:'#A81A1A',sanskrit:'Mangal',rules:'Energy, brothers, land, surgery, courage, competition'},
+  {id:'mercury',name:'Mercury ☿',color:'#1A8A7A',sanskrit:'Budha',rules:'Intelligence, speech, business, education, friends'},
+  {id:'jupiter',name:'Jupiter ♃',color:'#7B5200',sanskrit:'Guru / Brihaspati',rules:'Wisdom, children, teacher, wealth, religion, expansion'},
+  {id:'venus',name:'Venus ♀',color:'#C84B85',sanskrit:'Shukra',rules:'Love, beauty, luxury, arts, wife, pleasure'},
+  {id:'saturn',name:'Saturn ♄',color:'#444',sanskrit:'Shani',rules:'Karma, discipline, delay, masses, hard work, justice'},
+  {id:'rahu',name:'Rahu ☊',color:'#1A5C8A',sanskrit:'North Node',rules:'Obsession, foreign things, illusion, ambition, technology'},
+  {id:'ketu',name:'Ketu ☋',color:'#7B4400',sanskrit:'South Node',rules:'Spirituality, detachment, past life, liberation, mysticism'}
+];
+
+const PLANET_DATA = {
+  sun: [
+    {h:1,res:'Sun in the 1st house — you are confident, bold and natural leader. Your personality shines brightly. You have a royal bearing and people naturally follow you.',adv:'Strong leadership, good health, fame, government favour.',dis:'Ego clashes, headaches, dominating nature, can be self-centred.',rem:'Offer water to the rising Sun daily. Chant "Om Hreem Suryaya Namaha" 108 times. Respect your father. Donate wheat on Sundays.'},
+    {h:2,res:'Sun in 2nd house brings strong speech, family pride and wealth through own efforts. The family may be prominent or connected to government.',adv:'Powerful voice, good earning capacity, prideful family.',dis:'Harshness in speech, conflicts with family, eye problems.',rem:'Respect elders. Donate jaggery and wheat on Sundays. Avoid harshness in speech.'},
+    {h:3,res:'Sun in 3rd house gives tremendous courage, communication skills and competitive drive. You are self-made and adventurous.',adv:'Courageous, good writer/speaker, younger siblings benefit you.',dis:'Conflicts with siblings, short trips may cause problems.',rem:'Donate red cloth on Sundays. Be kind to younger siblings.'},
+    {h:4,res:'Sun in 4th house can create distance from mother or home. Career may involve government or property. Heart of home may feel restless.',adv:'Property gains through government, strong mother figure.',dis:'Weak relationship with mother, domestic unrest, heart issues.',rem:'Respect your mother deeply. Keep a copper pot with water at home.'},
+    {h:5,res:'Sun in 5th house gives creative brilliance, intelligence, fame and possibly delays with children. Strong connection to politics and speculation.',adv:'High intelligence, creative genius, political fame, love of children.',dis:'Delayed children, stomach issues, ego in romance.',rem:'Chant Surya Chalisa. Offer red flowers to the Sun. Bless children.'},
+    {h:6,res:'Sun in 6th house destroys enemies. Excellent for competition, medicine, law and service. Victory over opponents.',adv:'Victories over enemies, good in competitive exams, strong immunity.',dis:'Health issues related to digestion or heart, conflicts at work.',rem:'Donate to government hospitals on Sundays. Stay humble with colleagues.'},
+    {h:7,res:'Sun in 7th house affects marriage. Spouse may be dominant, or there are clashes. Business partnerships with government can thrive.',adv:'Government contracts, powerful spouse, business success.',dis:'Late marriage, conflicts with spouse, divorce possible.',rem:'Worship Lord Vishnu. Gift your spouse gold. Avoid dominance in marriage.'},
+    {h:8,res:'Sun in 8th house brings challenges with father, longevity concerns and interest in occult. Inheritance may come with conflict.',adv:'Interest in astrology, occult sciences, hidden wealth possible.',dis:'Health setbacks, difficult relationship with father, accidents.',rem:'Donate copper on Sundays. Offer water to the Sun daily without fail.'},
+    {h:9,res:'Sun in 9th house is powerful — very auspicious for luck, father, spirituality and higher learning. Government support comes naturally.',adv:'Blessed by luck, strong spiritual values, powerful father.',dis:'Dogmatic views, clashes with gurus or father.',rem:'Visit temples on Sundays. Respect your guru. Study scriptures.'},
+    {h:10,res:'Sun in 10th house is one of the best placements! Excellent career, fame, government honour and leadership positions.',adv:'Fame, high career status, government recognition, natural authority.',dis:'Workaholic tendencies, relationship with boss may be tense.',rem:'Offer red flowers to Lord Sun on Sundays. Donate to charity.'},
+    {h:11,res:'Sun in 11th house brings gains from government, influential friends and social status. Desires are usually fulfilled.',adv:'Powerful social circle, income from government, desires fulfilled.',dis:'Friends may be self-serving, elder siblings may cause issues.',rem:'Help the underprivileged on Sundays. Cultivate genuine friendships.'},
+    {h:12,res:'Sun in 12th house gives interest in spirituality, foreign travel and meditative practices. Can feel isolated or unlucky at times.',adv:'Spiritual growth, success in foreign lands, strong inner life.',dis:'Loss of money, weak body, isolation, father may be absent.',rem:'Donate to spiritual institutions. Practice meditation at sunrise.'}
+  ],
+  moon: [
+    {h:1,res:'Moon in 1st house creates a deeply emotional, intuitive and attractive personality. You are sensitive to environment and the public loves you.',adv:'Charming, intuitive, good public presence, attractive appearance.',dis:'Mood swings, over-sensitivity, dependent on others emotionally.',rem:'Drink water in a silver glass. Respect your mother. Chant "Om Chandraya Namaha" 108 times on Mondays.'},
+    {h:2,res:'Moon in 2nd house brings emotional attachment to wealth and family. Fluctuating finances but good earning potential. Sweet speech.',adv:'Pleasant voice, family-oriented, food-loving, good earning.',dis:'Financial fluctuations, over-emotional with family, weight issues.',rem:'Donate rice and milk on Mondays. Worship Goddess Lakshmi.'},
+    {h:3,res:'Moon in 3rd house gives a creative, communicative and versatile mind. Strong bond with siblings especially sisters.',adv:'Good writing skills, adaptable, good relationship with siblings.',dis:'Restless mind, scattered communication, over-thinking.',rem:'Donate white clothes to women in need on Mondays.'},
+    {h:4,res:'Moon in 4th house is exalted (in Cancer) — extremely auspicious! Brings comfort, happiness, loving mother and beautiful home.',adv:'Happiness, beautiful home, loving mother, emotional security.',dis:'Over-attachment to mother, difficulty moving away from home.',rem:'Keep a pot of water near the entrance of your home. Serve your mother.'},
+    {h:5,res:'Moon in 5th house gives a creative, romantic and child-loving nature. Intuitive intelligence and good relationship with children.',adv:'Creative genius, romantic nature, good with children, good memory.',dis:'Emotional in romance, mood-based decision making, speculative losses.',rem:'Chant "Om Namah Shivaya" 108 times. Offer milk to Lord Shiva on Mondays.'},
+    {h:6,res:'Moon in 6th house can create emotional health challenges and overthinking about problems. Good at healing and service professions.',adv:'Good in healthcare, compassionate towards those suffering.',dis:'Anxiety, digestive issues, emotional drain from daily work.',rem:'Feed stray dogs. Donate milk on Mondays. Practice deep breathing.'},
+    {h:7,res:'Moon in 7th house brings an emotional, caring and romantic spouse. Marriage is deeply important to you. Public partnerships thrive.',adv:'Beautiful relationship with spouse, business with public, charming partner.',dis:'Over-dependence on partner, spouse may be moody.',rem:'Respect all women. Gift your mother-in-law white saree on Mondays.'},
+    {h:8,res:'Moon in 8th house brings emotional depth, psychic abilities and interest in mysteries. Possible ups and downs in mother\'s health.',adv:'Psychic gifts, research ability, inheritance possible.',dis:'Mental anxiety, fear, emotional turmoil, mother\'s health concerns.',rem:'Worship Lord Shiva with milk. Keep a silver yantra at home. Meditate daily.'},
+    {h:9,res:'Moon in 9th house brings deep spiritual sensitivity, religious devotion and good fortune through pilgrimages and gurus.',adv:'Spiritually blessed, good relationship with father, devotional nature.',dis:'Excessive religious beliefs, emotional about dharma.',rem:'Visit pilgrimage sites. Serve your father and guru sincerely.'},
+    {h:10,res:'Moon in 10th house gives public recognition, career in public-facing roles, and fluctuating career status. Good for politics.',adv:'Famous in public life, good relationship with public and masses.',dis:'Career may fluctuate, emotional decisions at work.',rem:'Donate rice and white food on Mondays. Worship Durga Maa.'},
+    {h:11,res:'Moon in 11th house brings gains, good income, influential friends and fulfilled desires. Friends include many women.',adv:'Good income, helpful friends, desires fulfilled, gains from water.',dis:'Friends may be unreliable, gains may fluctuate.',rem:'Feed milk to stray cats. Donate white sweets on Mondays.'},
+    {h:12,res:'Moon in 12th house brings spiritual depth, interest in foreign lands and hidden emotional world. Possible sleep or mental health issues.',adv:'Spiritual growth, success abroad, deep empathy, psychic ability.',dis:'Sleep issues, isolation, emotional loss, mental health challenges.',rem:'Practice Yoga Nidra. Sleep before midnight. Donate to mental health causes.'}
+  ],
+  mars: [
+    {h:1,res:'Mars in 1st house gives powerful energy, athletic build, courageous nature and competitive drive. You are a natural warrior.',adv:'Strong body, courage, leadership, athletic ability, high energy.',dis:'Hot temper, aggression, accident-prone, skin issues.',rem:'Chant "Om Mangalaya Namaha." Donate red lentils on Tuesdays. Help soldiers/police.'},
+    {h:2,res:'Mars in 2nd house creates sharp, sometimes harsh speech. Earns through hard work and may have dental or eye issues. Spends boldly.',adv:'Earns well through effort, protective of family, decisive.',dis:'Harsh speech, family conflicts, tendency to spend impulsively.',rem:'Donate blood. Feed monkeys on Tuesdays. Speak with patience.'},
+    {h:3,res:'Mars in 3rd house is excellent — courageous, strong siblings, excellent communication and writing. Great for media, military, sports.',adv:'Very courageous, good at sports and writing, strong siblings.',dis:'Aggressive communication style, conflicts with siblings.',rem:'Respect younger siblings. Donate to sports academies on Tuesdays.'},
+    {h:4,res:'Mars in 4th house can create domestic tension. Gains property but may have conflicts at home. Mother may have health concerns.',adv:'Owns property, strong domestic energy, renovates home often.',dis:'Domestic conflicts, argumentative with mother, restless at home.',rem:'Install Mangal yantra at home. Donate red sweets on Tuesdays.'},
+    {h:5,res:'Mars in 5th house gives a sharp, competitive intellect. Children may be few or late but strong. Romance is passionate.',adv:'Highly intelligent, competitive, passionate in love.',dis:'Few children, aggressive with children, risky romance.',rem:'Donate red cloth on Tuesdays. Worship Lord Hanuman daily.'},
+    {h:6,res:'Mars in 6th house is very powerful — complete victory over enemies. Excellent for surgeons, military, lawyers and athletes.',adv:'Defeats all enemies, strong in competition, excellent career in services.',dis:'Conflicts with colleagues, health issues from overwork.',rem:'Keep fit. Donate to hospitals on Tuesdays. Recite Hanuman Chalisa.'},
+    {h:7,res:'Mars in 7th house (Mangal Dosha) affects marriage — may cause delays, conflicts or early separation if not addressed with remedies.',adv:'Passionate relationship, business energy, strong spouse.',dis:'Marital conflicts, delayed marriage, aggression with partner.',rem:'Marry someone with Mangal Dosha. Worship Goddess Durga on Tuesdays. Gift red bangles.'},
+    {h:8,res:'Mars in 8th house — powerful but intense. Interest in occult and hidden matters. Can bring sudden gains or accidents.',adv:'Occult knowledge, sudden inheritance, research skills, longevity.',dis:'Accident risk, surgery, hidden enemies, conflicts over inheritance.',rem:'Donate sharp objects carefully. Wear red coral with astrologer\'s advice. Hanuman worship.'},
+    {h:9,res:'Mars in 9th house creates a bold, dharma-driven, spiritually active person. May dispute with father or gurus but ultimately righteous.',adv:'Courageous, protects dharma, good for law and philosophy.',dis:'Argumentative with father/guru, aggressive in beliefs.',rem:'Serve your father. Donate to dharmic institutions on Tuesdays.'},
+    {h:10,res:'Mars in 10th house gives excellent career success in engineering, military, surgery, sports, law or real estate. High achiever.',adv:'Brilliant career, high energy at work, strong reputation.',dis:'Conflicts with boss or authority, impulsive career decisions.',rem:'Chant "Om Mangalaya Namaha" before work. Donate red fabric to workers.'},
+    {h:11,res:'Mars in 11th house brings big gains, competitive success and powerful elder siblings. Income from technical fields.',adv:'High income, competitive gains, influential friends.',dis:'Aggressive friends, elder siblings may cause disputes.',rem:'Donate to sports causes. Be generous with your elder siblings.'},
+    {h:12,res:'Mars in 12th house spends energy on spiritual or foreign pursuits. Can indicate hospitalisation, secret enemies or foreign residence.',adv:'Success in foreign lands, spiritual discipline, good for research.',dis:'Hidden enemies, expenses, possible hospitalisation, secret affairs.',rem:'Worship Lord Hanuman on Saturdays too. Donate red cloth to the poor.'}
+  ],
+  mercury: [
+    {h:1,res:'Mercury in 1st house gives a sharp, youthful and witty personality. You are an excellent communicator with a quick mind.',adv:'Excellent intelligence, youthful appearance, business skills, witty speech.',dis:'Over-analytical, nervous, indecisive, skin issues.',rem:'Chant "Om Budhaya Namaha." Feed green grass to cows on Wednesdays. Donate green things.'},
+    {h:2,res:'Mercury in 2nd house gives excellent speech, business acumen and wealth through communication. You may be multilingual.',adv:'Charming speech, good business mind, multiple income sources.',dis:'May be manipulative with words, financial over-calculation.',rem:'Donate green vegetables on Wednesdays. Read scriptures aloud.'},
+    {h:3,res:'Mercury in 3rd house is excellent — brilliant writer, communicator, or media professional. Sharp, versatile mind with many skills.',adv:'Outstanding communication, good siblings, writing talents, media success.',dis:'Scattered thinking, too many projects at once.',rem:'Donate books to students on Wednesdays. Practice mindfulness.'},
+    {h:4,res:'Mercury in 4th house gives an educated mother, good home environment and interest in education and real estate.',adv:'Intelligent mother, good education, property through education.',dis:'Over-thinking about home matters, restless at home.',rem:'Donate educational materials on Wednesdays. Study at home.'},
+    {h:5,res:'Mercury in 5th house gives exceptional intelligence, creative writing, good memory and sharp children. Excellent for academics.',adv:'Brilliant mind, excellent with children, good in stocks and speculation.',dis:'Over-analytical in romance, children may be scattered in interests.',rem:'Teach underprivileged children. Donate pens on Wednesdays.'},
+    {h:6,res:'Mercury in 6th house gives skill in medicine, accounting, legal work and problem-solving. Good at defeating opponents through intelligence.',adv:'Excellent analyst, good in healthcare, smart at solving problems.',dis:'Overthinking about health, nervous digestive issues.',rem:'Donate medicines on Wednesdays. Help students in need.'},
+    {h:7,res:'Mercury in 7th house brings a witty, communicative, youthful spouse. Business partnerships in communication or education thrive.',adv:'Intelligent spouse, good communication in marriage, business success.',dis:'May be too analytical about relationships, partner may be indecisive.',rem:'Gift books to your spouse. Communicate openly in marriage.'},
+    {h:8,res:'Mercury in 8th house gives research abilities, occult interest and skill in investigation. Can reveal hidden knowledge.',adv:'Research skills, occult knowledge, tax and insurance expertise.',dis:'Secret enemies, nervous disorders, speaking about hidden matters.',rem:'Donate green cloth on Wednesdays. Practice meditation for mental clarity.'},
+    {h:9,res:'Mercury in 9th house gives philosophical intelligence, teaching ability and communication about dharma. Great teacher or writer.',adv:'Excellent teacher, philosophical mind, multilingual, good luck.',dis:'Over-intellectualising spirituality, may doubt gurus.',rem:'Donate books on religion on Wednesdays. Teach dharma to others.'},
+    {h:10,res:'Mercury in 10th house is excellent for careers in IT, writing, media, finance, teaching or public speaking. Intelligent career.',adv:'Brilliant career in communication, accounting, IT or education.',dis:'May overwork mentally, changing career directions.',rem:'Donate to schools on Wednesdays. Speak honestly in professional life.'},
+    {h:11,res:'Mercury in 11th house brings income through intelligence, communication businesses and intellectual networks. Many friends.',adv:'Income from communication fields, intelligent friends, desires fulfilled.',dis:'Over-calculating financial gains, friends may be unreliable.',rem:'Help students financially. Keep promises made to friends.'},
+    {h:12,res:'Mercury in 12th house gives spiritual intelligence, meditation skill and may bring success in foreign communication fields.',adv:'Foreign communication success, spiritual learning, dream recall.',dis:'Mental confusion, poor memory at times, secret worries.',rem:'Donate to spiritual libraries. Meditate to calm the overactive mind.'}
+  ],
+  jupiter: [
+    {h:1,res:'Jupiter in 1st house is extremely auspicious! Wise, knowledgeable, respected and naturally blessed with good fortune. Natural guru quality.',adv:'Wisdom, good health, spiritual nature, respected by all, abundance.',dis:'Can lead to overconfidence, weight gain, self-righteousness.',rem:'Chant "Om Guruve Namaha." Donate yellow sweets on Thursdays. Serve teachers.'},
+    {h:2,res:'Jupiter in 2nd house brings wealth, family blessings, sweet speech and multiple income sources. Family is your biggest support.',adv:'Wealthy family, sweet inspiring speech, multiple incomes, good food.',dis:'Over-eating, too attached to family wealth.',rem:'Donate yellow food on Thursdays. Respect your family elders.'},
+    {h:3,res:'Jupiter in 3rd house gives wisdom in communication, but can slow courage. Strong philosophical writing and teaching ability.',adv:'Wise communication, good siblings, philosophical writer.',dis:'May lack physical courage, over-cautious in action.',rem:'Teach wisdom to siblings. Donate books to libraries on Thursdays.'},
+    {h:4,res:'Jupiter in 4th house gives a blessed home, happy mother and spiritual comfort. Beautiful house and possible temple at home.',adv:'Beautiful home, spiritual mother, peace and comfort, good education.',dis:'Over-attachment to comfort, difficulty taking risks.',rem:'Keep a Tulsi plant at home. Do daily prayers at home.'},
+    {h:5,res:'Jupiter in 5th house is one of the best placements — blessed children, excellent intellect, good speculation luck and romantic happiness.',adv:'Brilliant children, excellent luck, high intelligence, spiritual creativity.',dis:'May be self-righteous about beliefs, over-trusting in love.',rem:'Donate to schools on Thursdays. Bless children daily.'},
+    {h:6,res:'Jupiter in 6th house reduces its power but gives excellent results in healing, teaching service and competing with humility.',adv:'Good at service, wins through wisdom, medical or law career.',dis:'Health issues, enemies may be powerful, debts possible.',rem:'Serve teachers and elders. Donate to hospitals on Thursdays.'},
+    {h:7,res:'Jupiter in 7th house is very auspicious for marriage — brings a wise, respected, educated and spiritual spouse. Good partnerships.',adv:'Excellent marriage, respected spouse, blessed partnerships.',dis:'Spouse may be dominating or overly philosophical.',rem:'Respect your spouse deeply. Donate yellow flowers on Thursdays.'},
+    {h:8,res:'Jupiter in 8th house gives longevity, occult knowledge, spiritual inheritance and possible transformation through wisdom.',adv:'Long life, deep spiritual knowledge, gains through inheritance.',dis:'Problems with in-laws, excess weight gain, health issues after 40.',rem:'Study scriptures regularly. Donate to ashrams on Thursdays.'},
+    {h:9,res:'Jupiter in 9th house is the best placement for Jupiter — extremely fortunate! Blessed by Guru, spiritual, great father, world travel.',adv:'Extreme good fortune, spiritual blessings, famous teacher, great father.',dis:'Over-confidence in spirituality, may preach too much.',rem:'Serve your guru and father. Visit pilgrimage sites on Thursdays.'},
+    {h:10,res:'Jupiter in 10th house gives an excellent career in teaching, law, consulting, government or management. Highly respected.',adv:'Respected career, government honour, wise leadership, good karma.',dis:'Career growth may be slow but steady and righteous.',rem:'Chant Guru Beej Mantra. Donate yellow cloth to priests on Thursdays.'},
+    {h:11,res:'Jupiter in 11th house is extremely auspicious for gains, income and fulfilled desires. Elder siblings and friends bless you.',adv:'Tremendous gains, wealthy friends, all desires fulfilled, social status.',dis:'May over-rely on luck for income.',rem:'Donate to orphanages on Thursdays. Be generous with gains.'},
+    {h:12,res:'Jupiter in 12th house gives spiritual liberation, success in foreign lands, connection with ashrams and charitable work.',adv:'Spiritual liberation, foreign wealth, connection with divine.',dis:'Loss of wealth through generosity, hidden expenses.',rem:'Donate generously. Visit spiritual retreats. Worship Lord Vishnu.'}
+  ],
+  venus: [
+    {h:1,res:'Venus in 1st house gives a beautiful, charming, artistic personality. You are naturally attractive, creative and love luxury.',adv:'Beauty, charm, artistic talent, love of luxury and pleasure, good health.',dis:'Vanity, excessive indulgence, laziness, over-focus on pleasure.',rem:'Chant "Om Shukraya Namaha." Donate white sweets on Fridays. Respect women.'},
+    {h:2,res:'Venus in 2nd house gives a melodious voice, artistic family, wealth through beauty-related fields and love of fine food.',adv:'Beautiful voice, artistic income, family full of grace, wealthy.',dis:'Over-spending on luxury, attachment to possessions.',rem:'Donate to artists on Fridays. Gift white flowers to women.'},
+    {h:3,res:'Venus in 3rd house gives artistic communication, creative writing, musical talent and charming siblings.',adv:'Artistic talent, charming communication, good siblings, creative career.',dis:'May lack discipline in creative work, flirtatious.',rem:'Donate white items on Fridays. Learn a musical instrument.'},
+    {h:4,res:'Venus in 4th house gives a beautiful home, luxury vehicles, loving mother and strong comfort in domestic life.',adv:'Beautiful home, luxury vehicles, loving mother, domestic happiness.',dis:'Excessive attachment to comfort, laziness at home.',rem:'Keep flowers in your home. Gift your mother something beautiful on Fridays.'},
+    {h:5,res:'Venus in 5th house brings romantic happiness, creative genius, artistic children and speculative gains. Very creative placement.',adv:'Romantic happiness, artistic children, creative genius, love affairs.',dis:'Over-romantic nature, indulgent children, unstable romance.',rem:'Worship Goddess Lakshmi on Fridays. Donate sweets to children.'},
+    {h:6,res:'Venus in 6th house creates challenges in relationships and possible health issues related to hormones or kidneys. Gains from service.',adv:'Income from beauty, fashion or healthcare. Wins in competition.',dis:'Relationship conflicts, kidney or hormonal health issues.',rem:'Donate to women\'s shelters. Chant Durga Chalisa on Fridays.'},
+    {h:7,res:'Venus in 7th house is excellent — beautiful, loving, artistic spouse. Marriage is harmonious and partnership brings prosperity.',adv:'Beautiful spouse, loving marriage, successful partnerships, harmony.',dis:'May be too indulgent in relationships, jealousy issues.',rem:'Gift diamonds or jewellery to spouse. Fast on Fridays for love.'},
+    {h:8,res:'Venus in 8th house gives occult beauty knowledge, inheritance through spouse and hidden pleasures. Research into arts.',adv:'Inheritance from spouse, occult arts, beauty in mystery.',dis:'Secret relationships, hormonal issues, over-indulgence.',rem:'Donate women\'s items on Fridays. Worship Goddess Durga.'},
+    {h:9,res:'Venus in 9th house brings luck through arts, beautiful spiritual experiences and artistic father. Foreign luxury travel.',adv:'Artistic luck, foreign luxury, beautiful experiences, dharmic love.',dis:'Luxury may distract from spirituality.',rem:'Donate to temples on Fridays. Appreciate the beauty in spirituality.'},
+    {h:10,res:'Venus in 10th house is excellent for careers in arts, entertainment, fashion, beauty, hospitality or luxury goods.',adv:'Career in arts/beauty/entertainment, fame, charming public image.',dis:'Career may require too much socialising, work-life imbalance.',rem:'Wear white on Fridays. Donate to performing arts on Fridays.'},
+    {h:11,res:'Venus in 11th house brings income from arts, beauty-related businesses, charming friends and easy fulfillment of desires.',adv:'Income from arts/beauty, beautiful friends, all desires fulfilled.',dis:'May over-spend on social image, friends may be superficial.',rem:'Donate white cloth on Fridays. Help women in financial need.'},
+    {h:12,res:'Venus in 12th house gives spiritual love, connection to divine beauty, possible foreign romance and hidden pleasures.',adv:'Spiritual love, foreign romance, connection to divine, luxury in private.',dis:'Hidden relationships, expenses on pleasure, loneliness.',rem:'Worship Goddess Saraswati. Donate to women\'s spiritual retreats.'}
+  ],
+  saturn: [
+    {h:1,res:'Saturn in 1st house gives a slow, disciplined, hardworking personality. Life improves significantly after age 30-35. You are serious and responsible.',adv:'Disciplined, hardworking, long life, wisdom through experience.',dis:'Delays in early life, gloomy nature, cold body, slow start.',rem:'Chant "Om Shanishcharaya Namaha." Feed crows on Saturdays. Serve the poor.'},
+    {h:2,res:'Saturn in 2nd house creates delays in wealth accumulation but brings lasting financial security. Speech may be slow or guarded.',adv:'Lasting wealth through hard work, disciplined savings.',dis:'Financial delays, harsh speech, family struggles early in life.',rem:'Donate black sesame on Saturdays. Feed the poor on Saturdays.'},
+    {h:3,res:'Saturn in 3rd house creates a disciplined, hardworking sibling relationship. Courage comes through sustained effort, not impulse.',adv:'Disciplined communication, sustained effort in work, good endurance.',dis:'Difficulties with siblings, slow communication.',rem:'Help siblings with patience. Donate black cloth on Saturdays.'},
+    {h:4,res:'Saturn in 4th house creates challenges at home or distance from mother. Property comes late but through sustained effort.',adv:'Property through hard work, discipline at home, strong foundations.',dis:'Domestic coldness, distance from mother, delays in home ownership.',rem:'Serve your mother. Donate food to homeless on Saturdays.'},
+    {h:5,res:'Saturn in 5th house delays children but blesses them with longevity and discipline. Intelligence is serious and structured.',adv:'Disciplined children, structured thinking, good in research.',dis:'Delayed children, serious in romance, slow in speculation.',rem:'Donate black sesame to crows on Saturdays. Bless children.'},
+    {h:6,res:'Saturn in 6th house is excellent — destroys disease, enemies and debts over time. Hard worker who eventually triumphs.',adv:'Victory over enemies, good health long-term, disciplined worker.',dis:'Hard working environment, chronic health issues possible.',rem:'Serve the aged and poor. Donate medicines on Saturdays.'},
+    {h:7,res:'Saturn in 7th house delays marriage but brings a serious, loyal, hardworking spouse. Business partnerships are slow but stable.',adv:'Loyal, stable, long-lasting marriage (once it happens), committed partner.',dis:'Late marriage, serious/cold spouse, business delays.',rem:'Worship Lord Shiva on Saturdays. Gift black items to poor on Saturdays.'},
+    {h:8,res:'Saturn in 8th house brings longevity, research ability and slow but deep transformation. Occult interest with discipline.',adv:'Excellent longevity, occult research, transformation through discipline.',dis:'Chronic health issues, inheritance delays, fear of death.',rem:'Visit Shani temple on Saturdays. Donate black sesame oil.'},
+    {h:9,res:'Saturn in 9th house creates a karmic, disciplined spiritual path. Father may be distant. Luck comes through hard work and service.',adv:'Spiritual discipline, service-oriented luck, justice-seeking nature.',dis:'Father may be absent or strict, luck comes very slowly.',rem:'Serve your father. Donate to poor pilgrims on Saturdays.'},
+    {h:10,res:'Saturn in 10th house (own house for Capricorn) gives powerful, slow-building career success. You work harder than anyone else.',adv:'Powerful career success through effort, respected in society, lasting fame.',dis:'Career is slow to build, stress from responsibility.',rem:'Do your duty without shortcuts. Worship Shani Dev on Saturdays.'},
+    {h:11,res:'Saturn in 11th house gives slow but massive income gains over time. Discipline in social network brings great rewards after 35.',adv:'Massive long-term gains, disciplined income, loyal friends.',dis:'Delayed income peaks, friends may be older or serious.',rem:'Donate to the poor on Saturdays. Cultivate long-term friendships.'},
+    {h:12,res:'Saturn in 12th house gives disciplined spirituality, karma through service, and possible isolation or foreign settlement.',adv:'Spiritual discipline, karma clearing, foreign settlement possible.',dis:'Financial losses early, isolation, health issues in old age.',rem:'Serve the poor and homeless. Visit Shani temples. Chant Shani Chalisa.'}
+  ],
+  rahu: [
+    {h:1,res:'Rahu in 1st house gives an unusual, magnetic personality. You break norms and may have obsessive habits. Unconventional but powerful.',adv:'Magnetic personality, unusual talents, breaks societal barriers, ambitious.',dis:'Confusion about identity, deceptive behaviour possible, health issues.',rem:'Chant "Om Rahave Namaha." Donate black items on Saturdays. Avoid lies.'},
+    {h:2,res:'Rahu in 2nd house creates unusual wealth patterns — sudden gains and losses. Speech can be deceptive or very persuasive.',adv:'Unusual income, persuasive speech, gains from foreign sources.',dis:'Deceptive speech, family problems, irregular eating habits.',rem:'Donate food to the poor. Speak only the truth.'},
+    {h:3,res:'Rahu in 3rd house gives bold, unconventional communication and courageous but sometimes deceptive actions.',adv:'Extraordinary courage, unconventional communication, media success.',dis:'Deceitful communication, conflicts with siblings, risky actions.',rem:'Be honest in communication. Donate black cloth on Saturdays.'},
+    {h:4,res:'Rahu in 4th house creates an unusual home environment, possible foreign property and disruption in domestic peace.',adv:'Foreign property, unusual domestic life, technological home.',dis:'Domestic disruptions, mother\'s health, restlessness at home.',rem:'Keep home clean and organised. Plant trees at home.'},
+    {h:5,res:'Rahu in 5th house gives unconventional intelligence, unusual children and obsession with speculation or romance.',adv:'Innovative intelligence, unique children, gains from speculation.',dis:'Unusual children (health or behaviour), risky romance, speculation losses.',rem:'Worship Lord Ganesha. Donate to orphanages.'},
+    {h:6,res:'Rahu in 6th house is powerful — extraordinary ability to defeat enemies. Excellent for medicine, technology and competition.',adv:'Defeats enemies brilliantly, good in technology/medicine/competition.',dis:'Unusual diseases, hidden enemies, deceptive colleagues.',rem:'Feed stray animals. Donate medicines to the poor.'},
+    {h:7,res:'Rahu in 7th house creates unconventional marriage — foreign spouse, unusual partnerships or disrupted married life.',adv:'Foreign spouse possible, unconventional but exciting partnerships.',dis:'Marital troubles, deceit in partnership, foreign partner challenges.',rem:'Worship Goddess Durga. Be completely honest with your partner.'},
+    {h:8,res:'Rahu in 8th house gives intense interest in occult, hidden knowledge and sudden transformations. Very intense placement.',adv:'Deep occult knowledge, sudden wealth, research abilities.',dis:'Accidents, chronic hidden diseases, fear of death, inheritance disputes.',rem:'Worship Kali Maa. Donate to hospitals on Saturdays.'},
+    {h:9,res:'Rahu in 9th house creates unconventional spiritual beliefs and may make you reject traditional religion for new philosophies.',adv:'Unusual spiritual path, gains from foreign gurus, philosophical innovation.',dis:'Conflicts with father, rejection of tradition, deceptive gurus.',rem:'Respect all religions. Donate to dharmic organisations.'},
+    {h:10,res:'Rahu in 10th house is one of the best career placements — unusual, fast-rising career in politics, technology or media.',adv:'Very fast career rise, fame in unconventional fields, political success.',dis:'Career may involve deception or sudden falls, reputation risks.',rem:'Be ethical at work. Donate to poor workers on Saturdays.'},
+    {h:11,res:'Rahu in 11th house gives extraordinary income, unusual friends and obsession with gains. Very materialistic but effective.',adv:'Unusual income sources, foreign gains, wide social network.',dis:'Unreliable friends, income through questionable means.',rem:'Donate to poor on Saturdays. Build friendships based on values.'},
+    {h:12,res:'Rahu in 12th house gives foreign travel, spiritual experiences and possible addictions or secret life.',adv:'Foreign settlement, spiritual breakthroughs, research in hidden realms.',dis:'Expenses, addiction risks, isolation, hidden life.',rem:'Meditate daily. Avoid intoxicants. Visit foreign pilgrimage sites.'}
+  ],
+  ketu: [
+    {h:1,res:'Ketu in 1st house creates a spiritually inclined, detached personality. You may feel disconnected from the physical world but have deep inner wisdom.',adv:'Spiritual depth, psychic ability, past life wisdom, mystical talents.',dis:'Identity confusion, detachment from body, health issues, unclear direction.',rem:'Chant "Om Ketave Namaha." Worship Lord Ganesha. Donate blankets on Saturdays.'},
+    {h:2,res:'Ketu in 2nd house creates spiritual detachment from wealth and family. May have unusual speech patterns or psychic voice.',adv:'Spiritual approach to wealth, mystical knowledge, past life family wisdom.',dis:'Financial losses, speech problems, family separation, unusual diet.',rem:'Donate food to the poor. Speak less and more meaningfully.'},
+    {h:3,res:'Ketu in 3rd house gives a spiritually inclined mind, detachment from communication and inner courage beyond normal.',adv:'Inner courage, spiritual communication, psychic connection with siblings.',dis:'Difficulties expressing oneself, communication blockages.',rem:'Meditate before speaking. Donate books on spirituality.'},
+    {h:4,res:'Ketu in 4th house creates emotional detachment from home and mother. May feel rootless but deeply spiritual about home.',adv:'Detachment from materialism, spiritual home, past life property karma.',dis:'Distance from mother, homelessness feeling, emotional coldness.',rem:'Serve your mother. Keep a spiritual image at home.'},
+    {h:5,res:'Ketu in 5th house gives past-life intelligence, unusual children and spiritual creativity. May delay children physically.',adv:'Past-life knowledge manifesting, unique children, spiritual creativity.',dis:'Few children or unusual children, detachment in romance.',rem:'Worship Lord Ganesha for children. Donate to spiritual education.'},
+    {h:6,res:'Ketu in 6th house gives mysterious health issues but ultimate spiritual victory over enemies. Past-life karma in disease.',adv:'Spiritual strength against enemies, past-life healing abilities.',dis:'Mysterious or karmic health issues, hidden enemies.',rem:'Feed dogs daily. Donate black sesame on Saturdays.'},
+    {h:7,res:'Ketu in 7th house creates spiritual partnership or detachment from marriage. Spouse may be spiritually inclined or karmic bond.',adv:'Karmic soul-mate connection, spiritual partner, liberation through love.',dis:'Unsatisfying marriage, partner may be detached or spiritual.',rem:'Worship Lord Shiva with spouse. Be spiritually united.'},
+    {h:8,res:'Ketu in 8th house gives tremendous occult power, past-life tantric knowledge and moksha-seeking nature.',adv:'Deep occult powers, moksha-seeking, natural healer, past-life mystical gifts.',dis:'Accidents, inheritance disputes, mysterious health issues.',rem:'Practice pranayama daily. Study Vedic scriptures. Worship Kali.'},
+    {h:9,res:'Ketu in 9th house creates a detachment from traditional religion and search for truth beyond conventions. Previous life dharmic karma.',adv:'Past-life spiritual merit, unique spiritual path, liberation through dharma.',dis:'Conflicts with father, rejection of tradition, lonely spiritual path.',rem:'Respect all paths. Serve sadhus and sages sincerely.'},
+    {h:10,res:'Ketu in 10th house creates an unusual career path, detachment from public recognition and spiritual approach to work.',adv:'Unique career, recognition comes from spiritual or research work.',dis:'Career instability, lack of recognition, feeling of no direction.',rem:'Do your work as service (seva). Worship Lord Vishnu before work.'},
+    {h:11,res:'Ketu in 11th house creates detachment from gains and unusual friendships. Spiritual networks become very important.',adv:'Spiritual gains, liberation from material desires, unique social circles.',dis:'Financial detachment, unusual friends, loss of income at times.',rem:'Donate to spiritual organisations. Detach from outcome of work.'},
+    {h:12,res:'Ketu in 12th house is one of the most powerful spiritual placements — gives moksha, liberation, spiritual retreat and divine wisdom.',adv:'Moksha possible, spiritual liberation, deep meditation ability, divine grace.',dis:'Isolation, foreign losses, health issues in old age.',rem:'Practice daily meditation. Volunteer at ashrams. Chant Ketu mantra.'}
+  ]
+};
+
+const NAKSHATRAS = [
+  {n:1,name:'Ashwini',range:'Aries 0°–13°20\'',lord:'ketu',deity:'Ashwini Kumaras (divine physicians)',symbol:'Horse\'s head',traits:['Swift','Initiating','Healing','Energetic','Independent'],desc:'People born in Ashwini are quick, energetic, and natural healers. Like a horse that starts galloping the moment it\'s born, Ashwini natives leap into action without hesitation. They love new beginnings and are often pioneers in their field.',remedy:'Worship Lord Ganesha. Feed horses or donate to horse charities. Recite Ketu mantras.'},
+  {n:2,name:'Bharani',range:'Aries 13°20\'–26°40\'',lord:'venus',deity:'Yama (God of Death and Justice)',symbol:'Yoni (womb)',traits:['Creative','Responsible','Transformative','Sensual','Determined'],desc:'Bharani natives carry the energy of creation and transformation. Like a womb that holds life, they endure difficulties to birth something new. They are responsible, creative, and can handle extreme situations with grace.',remedy:'Worship Goddess Lakshmi on Fridays. Respect women elders in family. Donate white sweets.'},
+  {n:3,name:'Krittika',range:'Aries 26°40\'–Taurus 10°',lord:'sun',deity:'Agni (God of Fire)',symbol:'Flame / Razor',traits:['Sharp','Purifying','Courageous','Critical','Nurturing'],desc:'Like the sharpness of a flame, Krittika natives cut through falsehood with truth. They are fiercely protective, especially of children. Born leaders with sharp intellect, they can also be highly critical of self and others.',remedy:'Offer water to the Sun daily. Donate wheat on Sundays. Light a lamp every evening.'},
+  {n:4,name:'Rohini',range:'Taurus 10°–23°20\'',lord:'moon',deity:'Brahma (Creator)',symbol:'Chariot / Ox cart',traits:['Beautiful','Creative','Sensual','Nurturing','Artistic'],desc:'Rohini is the Moon\'s favourite nakshatra — the most beautiful of all. Natives are naturally attractive, creative and magnetic. They love beauty, arts, music, and fine things in life. They attract abundance effortlessly.',remedy:'Worship Lord Vishnu and Goddess Lakshmi on Mondays. Donate milk and white rice.'},
+  {n:5,name:'Mrigashira',range:'Taurus 23°20\'–Gemini 6°40\'',lord:'mars',deity:'Soma (Moon God)',symbol:'Deer\'s head',traits:['Searching','Gentle','Curious','Sensitive','Restless'],desc:'Like a gentle deer always searching for something, Mrigashira natives are eternally seeking — knowledge, beauty, truth or love. They are sensitive, gentle, curious and often move from one interest to another.',remedy:'Feed deer or cows. Chant Mars mantras on Tuesdays. Donate red items.'},
+  {n:6,name:'Ardra',range:'Gemini 6°40\'–20°',lord:'rahu',deity:'Rudra (Fierce form of Shiva)',symbol:'Teardrop / Diamond',traits:['Intense','Transformative','Intellectual','Stormy','Empathetic'],desc:'Ardra means "the moist one" — representing tears, storms and emotional transformation. Natives are highly intelligent but go through intense life changes. Like a storm that clears the air, Ardra brings renewal through pain.',remedy:'Worship Lord Shiva with Rudra Abhisheka. Donate black items on Saturdays. Serve the sick.'},
+  {n:7,name:'Punarvasu',range:'Gemini 20°–Cancer 3°20\'',lord:'jupiter',deity:'Aditi (Mother of Gods)',symbol:'Bow and quiver',traits:['Optimistic','Philosophical','Recurring','Generous','Wise'],desc:'Punarvasu means "return of the light." Natives bounce back from difficulty with remarkable optimism. Like an arrow returning to its quiver, they renew themselves. They are naturally wise, generous and spiritually inclined.',remedy:'Worship Lord Vishnu on Thursdays. Donate yellow sweets. Recite Guru mantras.'},
+  {n:8,name:'Pushya',range:'Cancer 3°20\'–16°40\'',lord:'saturn',deity:'Brihaspati (Jupiter himself)',symbol:'Lotus flower / Arrow',traits:['Nurturing','Disciplined','Spiritual','Wise','Protective'],desc:'Pushya is called the "king of nakshatras." Natives are deeply nurturing, wise and spiritually powerful. They have a natural ability to nourish others — emotionally, financially and spiritually. Very auspicious placement.',remedy:'Worship Lord Vishnu and Brihaspati. Donate yellow cloth on Thursdays. Feed Brahmins.'},
+  {n:9,name:'Ashlesha',range:'Cancer 16°40\'–30°',lord:'mercury',deity:'Nagas (serpent deities)',symbol:'Coiled serpent',traits:['Mystical','Penetrating','Independent','Secretive','Healing'],desc:'Ashlesha natives possess the penetrating wisdom of the serpent — they see what others cannot. They are deep thinkers, researchers and have natural healing or hypnotic abilities. Can be secretive but are powerful allies.',remedy:'Worship Lord Shiva and Nagas. Donate to snake temples. Avoid harming snakes.'},
+  {n:10,name:'Magha',range:'Leo 0°–13°20\'',lord:'ketu',deity:'Pitrs (Ancestors)',symbol:'Royal throne',traits:['Royal','Proud','Ancestral','Ambitious','Traditional'],desc:'Magha is the nakshatra of royalty and ancestors. Natives have natural authority, pride and a strong connection to their roots and lineage. They are meant for leadership and are often connected to prominent family legacies.',remedy:'Honor ancestors with Pitru Tarpan. Donate to temples on Saturdays. Recite Ketu mantras.'},
+  {n:11,name:'Purva Phalguni',range:'Leo 13°20\'–26°40\'',lord:'venus',deity:'Bhaga (God of delight)',symbol:'Front legs of bed / Hammock',traits:['Creative','Romantic','Playful','Generous','Artistic'],desc:'Purva Phalguni brings leisure, creativity and love. Natives are naturally charming, romantic and enjoy the pleasures of life. They are generous hosts who love to celebrate and create beauty in the world.',remedy:'Worship Goddess Lakshmi on Fridays. Donate sweets and white cloth. Appreciate arts.'},
+  {n:12,name:'Uttara Phalguni',range:'Leo 26°40\'–Virgo 10°',lord:'sun',deity:'Aryaman (God of contracts)',symbol:'Back legs of bed / Fig tree',traits:['Responsible','Social','Helpful','Dignified','Systematic'],desc:'If Purva Phalguni is the celebration, Uttara Phalguni is the morning after — responsible and grounded. Natives are dignified, helpful and build lasting relationships. They make excellent mediators and social leaders.',remedy:'Offer water to the Sun on Sundays. Donate wheat. Respect contracts and agreements.'},
+  {n:13,name:'Hasta',range:'Virgo 10°–23°20\'',lord:'moon',deity:'Savitar (Sun God of skill)',symbol:'Hand',traits:['Skilled','Clever','Practical','Humorous','Resourceful'],desc:'Hasta means "hand" — natives are skillful, clever with hands and resourceful. Whether it\'s craft, healing, or practical problem-solving, they excel. They have a wonderful sense of humour and are charming in daily life.',remedy:'Worship Lord Ganesha. Donate on Mondays. Develop a practical skill or craft.'},
+  {n:14,name:'Chitra',range:'Virgo 23°20\'–Libra 6°40\'',lord:'mars',deity:'Vishwakarma (Cosmic architect)',symbol:'Bright jewel / Pearl',traits:['Creative','Aesthetic','Sophisticated','Perfectionist','Magnetic'],desc:'Chitra means "brilliant" or "bright jewel." Natives have a magnificent sense of beauty and are natural artists, designers, and architects of reality. They are perfectionists who create stunning work in whatever they do.',remedy:'Worship Vishwakarma on Tuesdays. Donate to artists. Express creativity daily.'},
+  {n:15,name:'Swati',range:'Libra 6°40\'–20°',lord:'rahu',deity:'Vayu (Wind God)',symbol:'Young plant / Coral',traits:['Independent','Flexible','Diplomatic','Business-minded','Adaptable'],desc:'Like a young plant bending in the wind without breaking, Swati natives are flexible, independent and diplomatic. They are excellent in business, can adapt to any situation and value personal freedom above all.',remedy:'Feed birds daily. Worship Goddess Saraswati. Donate on Saturdays.'},
+  {n:16,name:'Vishakha',range:'Libra 20°–Scorpio 3°20\'',lord:'jupiter',deity:'Indra and Agni (King of Gods and Fire)',symbol:'Triumphal arch / Potter\'s wheel',traits:['Ambitious','Determined','Competitive','Purposeful','Achieving'],desc:'Vishakha means "forked" — natives have a dual nature but intense determination. Like Indra himself, they strive for victory and eventually achieve their goals no matter how long it takes. They are persistent strivers.',remedy:'Worship Lord Indra and Vishnu. Donate yellow items on Thursdays. Persist in goals.'},
+  {n:17,name:'Anuradha',range:'Scorpio 3°20\'–16°40\'',lord:'saturn',deity:'Mitra (God of friendship)',symbol:'Lotus / Staff',traits:['Devoted','Friendly','Disciplined','Spiritual','Persistent'],desc:'Anuradha means "following Radha" — these natives are devoted, loyal and make exceptional friends. They have deep emotional loyalty and spiritual devotion. They persist through difficulties with grace and friendship.',remedy:'Worship Lord Vishnu and Mitra. Donate black sesame on Saturdays. Value your friendships.'},
+  {n:18,name:'Jyeshtha',range:'Scorpio 16°40\'–30°',lord:'mercury',deity:'Indra (King of Gods)',symbol:'Circular amulet / Umbrella',traits:['Protective','Senior','Wise','Powerful','Independent'],desc:'Jyeshtha means "eldest" — natives feel a strong responsibility to protect and lead. Like Indra, they hold authority but must use it wisely. They are naturally senior figures who carry great responsibility for others.',remedy:'Worship Lord Indra. Respect all elders. Donate on Wednesdays. Speak with authority and care.'},
+  {n:19,name:'Mula',range:'Sagittarius 0°–13°20\'',lord:'ketu',deity:'Nirriti (Goddess of dissolution)',symbol:'Bunch of roots / Elephant goad',traits:['Investigative','Philosophical','Transformative','Root-seeking','Bold'],desc:'Mula means "root" — these natives go to the very root of everything. They are researchers, philosophers and spiritual seekers who must face destruction to find true foundations. Often life brings radical changes that ultimately free them.',remedy:'Worship Lord Ganesha. Donate roots and tubers on Saturdays. Meditate on impermanence.'},
+  {n:20,name:'Purva Ashadha',range:'Sagittarius 13°20\'–26°40\'',lord:'venus',deity:'Apas (Water Goddess)',symbol:'Elephant tusk / Fan / Winnowing basket',traits:['Invincible','Philosophical','Expansive','Artistic','Persuasive'],desc:'Purva Ashadha means "early victory." Natives are natural philosophers with a powerful ability to influence others. They are optimistic, expansive thinkers who rarely give up and often succeed through wisdom and persuasion.',remedy:'Worship Goddess Lakshmi on Fridays. Donate white flowers. Practice gratitude daily.'},
+  {n:21,name:'Uttara Ashadha',range:'Sagittarius 26°40\'–Capricorn 10°',lord:'sun',deity:'Vishvadevas (All gods)',symbol:'Elephant tusk / Small cot',traits:['Responsible','Noble','Achieving','Unwavering','Righteous'],desc:'Uttara Ashadha means "later victory" — these natives achieve lasting victory through righteousness and sustained effort. They are noble, responsible and have universal appeal. They make inspiring leaders who earn true respect.',remedy:'Offer water to Sun daily. Donate wheat and copper. Serve all with equal respect.'},
+  {n:22,name:'Shravana',range:'Capricorn 10°–23°20\'',lord:'moon',deity:'Lord Vishnu (Preserver)',symbol:'Ear / Three footprints',traits:['Learned','Wise','Listening','Preserving','Connected'],desc:'Shravana means "hearing" — natives have a gift for learning through listening and absorbing knowledge. They are deeply connected to wisdom traditions and can communicate profound teachings. Lord Vishnu\'s nakshatra — very auspicious.',remedy:'Worship Lord Vishnu on Mondays. Donate milk on Mondays. Listen more than you speak.'},
+  {n:23,name:'Dhanistha',range:'Capricorn 23°20\'–Aquarius 6°40\'',lord:'mars',deity:'Ashtavasus (8 deities of abundance)',symbol:'Drum / Flute',traits:['Rhythmic','Generous','Adaptive','Musical','Ambitious'],desc:'Dhanistha means "most wealthy" or "most swift." Natives have a natural sense of rhythm, musical talent and the ability to accumulate wealth. They move between worlds easily and are generous with what they have.',remedy:'Worship Lord Shiva with music. Donate on Tuesdays. Play or learn a musical instrument.'},
+  {n:24,name:'Shatabhisha',range:'Aquarius 6°40\'–20°',lord:'rahu',deity:'Varuna (God of cosmic law)',symbol:'Empty circle / Hundred stars',traits:['Healing','Scientific','Independent','Mysterious','Reforming'],desc:'Shatabhisha means "100 healers." Natives are natural scientists, healers and reformers. They often feel alone in their unique worldview but possess extraordinary knowledge of healing — physical, emotional or spiritual.',remedy:'Worship Lord Shiva and Varuna. Donate medicines on Saturdays. Serve the sick.'},
+  {n:25,name:'Purva Bhadrapada',range:'Aquarius 20°–Pisces 3°20\'',lord:'jupiter',deity:'Aja Ekapada (One-legged fire serpent)',symbol:'Front legs of funeral cot / Sword',traits:['Passionate','Transformative','Eccentric','Intense','Spiritual'],desc:'Purva Bhadrapada natives are passionate, somewhat eccentric individuals who seek transformation. They can swing between extremes — from material indulgence to deep spirituality. They are reformers who challenge the status quo.',remedy:'Worship Lord Shiva. Donate on Thursdays. Channel intense energy into spiritual practice.'},
+  {n:26,name:'Uttara Bhadrapada',range:'Pisces 3°20\'–16°40\'',lord:'saturn',deity:'Ahir Budhanya (Serpent of the deep)',symbol:'Back legs of funeral cot / Twin serpents',traits:['Wise','Compassionate','Depth-seeking','Spiritual','Stable'],desc:'Uttara Bhadrapada brings deep wisdom, compassion and stability to the spiritually intense Bhadrapada energy. Natives are patient, thoughtful and possess ancient wisdom. They are natural counselors and spiritual guides.',remedy:'Worship Lord Vishnu and Shiva. Donate on Saturdays. Serve elders and the aged.'},
+  {n:27,name:'Revati',range:'Pisces 16°40\'–30°',lord:'mercury',deity:'Pushan (God of nourishment)',symbol:'Fish / Drum',traits:['Nurturing','Creative','Spiritual','Compassionate','Completing'],desc:'Revati is the last nakshatra — completing the cosmic cycle. Natives are deeply compassionate, creative and spiritually evolved. They have a natural ability to guide others toward completion and new beginnings. Like the last song of a concert, they leave a lasting impression.',remedy:'Worship Lord Vishnu. Donate to orphans and animals. Practice gratitude for all cycles of life.'}
+];
+
+const REMEDIES = [
+  {planet:'☀️ Sun (Surya)',color:'#C84B1A',gem:'Ruby (Manik)',metal:'Gold',day:'Sunday',deity:'Lord Surya / Lord Rama',fast:'Sunday fast',mantra:'Om Hreem Suryaya Namaha (108x at sunrise)',charity:'Wheat, jaggery, copper, red cloth',items:['Offer water to rising Sun every morning from copper vessel','Light a lamp with ghee facing east on Sundays','Respect your father and authority figures','Wear gold jewellery','Eat saffron (kesar) in milk on Sundays','Chant Aditya Hridayam or Gayatri Mantra']},
+  {planet:'🌙 Moon (Chandra)',color:'#6B35A8',gem:'Pearl (Moti)',metal:'Silver',day:'Monday',deity:'Lord Shiva / Goddess Durga',fast:'Monday fast',mantra:'Om Chandraya Namaha (108x at night)',charity:'Rice, milk, silver, white cloth',items:['Drink water in a silver glass daily','Keep a silver yantra at home','Feed cows and stray animals white food','Respect your mother completely','Meditate at night under the moonlight','Wear white or silver on Mondays']},
+  {planet:'♂ Mars (Mangal)',color:'#A81A1A',gem:'Red Coral (Moonga)',metal:'Copper or Gold',day:'Tuesday',deity:'Lord Hanuman / Lord Kartikeya',fast:'Tuesday fast',mantra:'Om Mangalaya Namaha (108x on Tuesdays)',charity:'Red lentils, red cloth, copper, blood donation',items:['Recite Hanuman Chalisa daily','Donate blood regularly','Feed monkeys on Tuesdays','Wear red on Tuesdays','Avoid arguments on Tuesdays','Exercise regularly to channel Mars energy']},
+  {planet:'☿ Mercury (Budha)',color:'#1A8A7A',gem:'Emerald (Panna)',metal:'Gold or Silver',day:'Wednesday',deity:'Lord Vishnu / Goddess Saraswati',fast:'Wednesday fast',mantra:'Om Budhaya Namaha (108x on Wednesdays)',charity:'Green items, books, green vegetables, medicines',items:['Read books or scriptures on Wednesdays','Donate pens and notebooks to students','Feed green grass to cows','Chant Vishnu Sahasranama','Wear green or yellow-green on Wednesdays','Practice clear and honest communication']},
+  {planet:'♃ Jupiter (Guru)',color:'#7B5200',gem:'Yellow Sapphire (Pukhraj)',metal:'Gold',day:'Thursday',deity:'Lord Vishnu / Brihaspati',fast:'Thursday fast',mantra:'Om Guruve Namaha (108x on Thursdays)',charity:'Yellow sweets, books, turmeric, gold',items:['Touch feet of elders and teachers daily','Donate to temples and educational institutions','Eat yellow food on Thursdays','Wear yellow on Thursdays','Apply haldi (turmeric) tilak on forehead','Serve Brahmins and learned people']},
+  {planet:'♀ Venus (Shukra)',color:'#C84B85',gem:'Diamond (Heera) or White Sapphire',metal:'Silver or Gold',day:'Friday',deity:'Goddess Lakshmi / Goddess Saraswati',fast:'Friday fast',mantra:'Om Shukraya Namaha (108x on Fridays)',charity:'White sweets, silver, white cloth, rice kheer',items:['Respect women in your life always','Keep your living space beautiful and clean','Offer white flowers to Goddess Lakshmi','Wear white, cream or pink on Fridays','Listen to or create music on Fridays','Donate to women\'s welfare organisations']},
+  {planet:'♄ Saturn (Shani)',color:'#444',gem:'Blue Sapphire (Neelam) — USE WITH CAUTION',metal:'Iron or Steel',day:'Saturday',deity:'Lord Shani / Lord Hanuman',fast:'Saturday fast',mantra:'Om Shanishcharaya Namaha (108x at sunset)',charity:'Black sesame, oil, black cloth, food to poor',items:['Feed crows black sesame on Saturdays','Light sesame oil lamp in Shani temple','Donate food and clothes to homeless people','Wear black or blue on Saturdays','Serve aged, disabled and poor people','Never disrespect workers or servants']},
+  {planet:'☊ Rahu',color:'#1A5C8A',gem:'Hessonite Garnet (Gomed)',metal:'Lead or Silver',day:'Saturday',deity:'Goddess Durga / Goddess Kali',fast:'Saturday fast',mantra:'Om Rahave Namaha (108x on Saturdays)',charity:'Black items, lead, blue-black cloth, coconut',items:['Chant Durga Chalisa on Saturdays','Donate black sesame and coal on Saturdays','Feed fish in rivers or lakes','Keep a piece of coconut in a pouch with you','Avoid dishonesty and manipulation','Worship at Rahu temples especially on eclipses']},
+  {planet:'☋ Ketu',color:'#7B4400',gem:'Cat\'s Eye (Lehsunia)',metal:'Gold or Silver',day:'Tuesday and Saturday',deity:'Lord Ganesha / Lord Hanuman',fast:'Saturday fast',mantra:'Om Ketave Namaha (108x on Tuesdays/Saturdays)',charity:'Blankets, sesame, black-and-white items',items:['Worship Lord Ganesha for clarity','Feed stray dogs and care for abandoned animals','Meditate daily for at least 20 minutes','Donate blankets to the homeless','Practice spiritual disciplines consistently','Chant Ketu mantra before any new beginning']}
+];
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+function buildPlanetButtons() {
+  const c = document.getElementById('planetSelector');
+  PLANETS.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'planet-btn';
+    b.textContent = p.name;
+    b.onclick = () => { document.querySelectorAll('.planet-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); loadPlanet(p.id, p); };
+    c.appendChild(b);
+  });
+  // Auto-load Sun
+  document.querySelector('.planet-btn').classList.add('active');
+  loadPlanet('sun', PLANETS[0]);
+}
+
+function loadPlanet(id, planet) {
+  const grid = document.getElementById('houseGrid');
+  const data = PLANET_DATA[id] || [];
+  const houseNames = ['Self & Personality','Wealth & Family','Siblings & Courage','Home & Mother','Children & Intelligence','Enemies & Health','Marriage & Partnership','Transformation & Occult','Luck & Dharma','Career & Status','Gains & Income','Loss & Spirituality'];
+  grid.innerHTML = '';
+  data.forEach((d,i) => {
+    const c = document.createElement('div');
+    c.className = 'house-card';
+    c.innerHTML = `
+      <div class="house-header">
+        <div class="house-num">${d.h}</div>
+        <div>
+          <div class="house-name">${planet.name} in House ${d.h}</div>
+          <div class="house-domain">${houseNames[i] || ''}</div>
+        </div>
+      </div>
+      <div class="house-body">
+        <div class="detail-block">
+          <div class="detail-label">📖 What Happens</div>
+          <div class="detail-text">${d.res}</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">✅ Benefits</div>
+          <div class="detail-text">${d.adv}</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">⚠️ Challenges</div>
+          <div class="detail-text">${d.dis}</div>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleExtra(this)">🙏 See Remedies ▾</button>
+      <div class="extra-detail">
+        <div class="detail-label" style="margin-bottom:6px">🙏 Remedies</div>
+        <div class="detail-text">${d.rem}</div>
+        <div style="margin-top:0.75rem;padding-top:0.6rem;border-top:1px solid rgba(201,146,42,0.15);font-size:0.72rem;color:#7B5200;font-style:italic">
+          For personalised remedies, consult Mohnish Singh at +91 99039 87495
+        </div>
+      </div>
+    `;
+    grid.appendChild(c);
+  });
+}
+
+function toggleExtra(btn) {
+  const extra = btn.nextElementSibling;
+  const open = extra.classList.toggle('open');
+  btn.textContent = open ? '🙏 Hide Remedies ▴' : '🙏 See Remedies ▾';
+}
+
+function buildNakshtraSection() {
+  const lords = ['all-nak','sun','moon','mars','mercury','jupiter','venus','saturn','rahu','ketu'];
+  const lordNames = ['All 27','Sun (3)','Moon (3)','Mars (3)','Mercury (3)','Jupiter (3)','Venus (3)','Saturn (3)','Rahu (3)','Ketu (3)'];
+  const filter = document.getElementById('nakFilter');
+  lords.forEach((l,i) => {
+    const b = document.createElement('button');
+    b.className = `nak-filter-btn ${l}`;
+    if(l==='all-nak') b.classList.add('active');
+    b.textContent = lordNames[i];
+    b.onclick = () => {
+      document.querySelectorAll('.nak-filter-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      filterNakshatras(l==='all-nak' ? null : l);
+    };
+    filter.appendChild(b);
+  });
+  renderNakshatras(NAKSHATRAS);
+}
+
+function filterNakshatras(lord) {
+  const filtered = lord ? NAKSHATRAS.filter(n => n.lord === lord) : NAKSHATRAS;
+  renderNakshatras(filtered);
+}
+
+const lordColors = {sun:'#C84B1A',moon:'#6B35A8',mars:'#A81A1A',mercury:'#1A8A7A',jupiter:'#7B5200',venus:'#C84B85',saturn:'#444',rahu:'#1A5C8A',ketu:'#7B4400'};
+const lordNames2 = {sun:'Sun',moon:'Moon',mars:'Mars',mercury:'Mercury',jupiter:'Jupiter',venus:'Venus',saturn:'Saturn',rahu:'Rahu',ketu:'Ketu'};
+
+function renderNakshatras(list) {
+  const grid = document.getElementById('nakGrid');
+  grid.innerHTML = '';
+  list.forEach(n => {
+    const col = lordColors[n.lord] || '#666';
+    const c = document.createElement('div');
+    c.className = 'nak-card';
+    c.innerHTML = `
+      <div class="nak-head" style="background:linear-gradient(135deg,${col}22,${col}11);border-bottom:2px solid ${col}44">
+        <div class="nak-num" style="background:${col};color:#fff">${n.n}</div>
+        <div style="flex:1">
+          <div class="nak-name">${n.name}</div>
+          <div class="nak-range">${n.range}</div>
+        </div>
+        <div class="nak-lord-badge" style="background:${col};color:#fff">${lordNames2[n.lord]}</div>
+      </div>
+      <div class="nak-body">
+        <div style="font-size:0.7rem;color:#666;margin-bottom:4px"><strong>Deity:</strong> ${n.deity} | <strong>Symbol:</strong> ${n.symbol}</div>
+        <div class="nak-traits">${n.traits.map(t=>`<span class="trait-tag">${t}</span>`).join('')}</div>
+        <div class="nak-desc">${n.desc}</div>
+        <div class="nak-remedy">🙏 <strong>Remedy:</strong> ${n.remedy}</div>
+      </div>
+    `;
+    grid.appendChild(c);
+  });
+}
+
+function buildRemedies() {
+  const g = document.getElementById('remedyGrid');
+  REMEDIES.forEach(r => {
+    const c = document.createElement('div');
+    c.className = 'remedy-card';
+    c.innerHTML = `
+      <div class="remedy-head" style="background:${r.color}">
+        <h3>${r.planet}</h3>
+        <div style="font-size:0.72rem;margin-top:4px;opacity:0.9">Day: ${r.day} | Gemstone: ${r.gem}</div>
+      </div>
+      <div class="remedy-body">
+        <div style="font-size:0.72rem;font-weight:700;color:#7B5200;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Mantra</div>
+        <div style="font-size:0.78rem;background:#FDF4E3;padding:6px 8px;border-radius:6px;border-left:3px solid ${r.color};margin-bottom:10px;color:#3C2A0A;font-style:italic">${r.mantra}</div>
+        <div style="font-size:0.72rem;font-weight:700;color:#7B5200;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Charity</div>
+        <div style="font-size:0.78rem;color:#3C2A0A;margin-bottom:10px">${r.charity}</div>
+        <div style="font-size:0.72rem;font-weight:700;color:#7B5200;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Practical Remedies</div>
+        ${r.items.map(item=>`<div class="remedy-item">${item}</div>`).join('')}
+        <div style="margin-top:8px;font-size:0.7rem;color:#888;font-style:italic">Worship: ${r.deity} | Fast: ${r.fast}</div>
+      </div>
+    `;
+    g.appendChild(c);
+  });
+}
+
+buildPlanetButtons();
+buildNakshtraSection();
+buildRemedies();
+</script>
+</body>
+</html>
